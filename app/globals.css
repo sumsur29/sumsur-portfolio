@@ -2,6 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --font-devanagari: 'Noto Sans Devanagari', sans-serif;
+  --font-cormorant: 'Cormorant', serif;
+}
+
 * {
   -webkit-overflow-scrolling: touch;
 }

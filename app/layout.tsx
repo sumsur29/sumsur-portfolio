@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Noto_Sans_Devanagari, Cormorant } from "next/font/google";
 import ColorModeToggle from "@/components/ColorModeToggle";
 import "./globals.css";
 
@@ -19,18 +18,6 @@ const gravitySignature = localFont({
   src: "./fonts/Gravity.ttf",
   variable: "--font-signature",
   weight: "400",
-});
-
-const notoDevanagari = Noto_Sans_Devanagari({
-  subsets: ["devanagari"],
-  variable: "--font-devanagari",
-  weight: ["300", "400", "500"],
-});
-
-const cormorant = Cormorant({
-  subsets: ["latin"],
-  variable: "--font-cormorant",
-  weight: ["300", "400", "500"],
 });
 
 export const metadata: Metadata = {
@@ -60,8 +47,17 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        {/* Loaded by stylesheet: next/font/google in Next 14.2 fails to build against current Google Fonts URLs. */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300;400;500&family=Noto+Sans+Devanagari:wght@300;400;500&display=swap"
+        />
+      </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${notoDevanagari.variable} ${cormorant.variable} ${gravitySignature.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${gravitySignature.variable} antialiased`}
       >
         <ColorModeToggle />
         {children}
