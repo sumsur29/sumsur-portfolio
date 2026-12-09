@@ -6,7 +6,7 @@ export default function About() {
     <main className="min-h-screen bg-black text-white">
       <div className="max-w-4xl mx-auto px-6 py-16">
         
-        <Link href="/" className="inline-block mb-12 text-white/40 hover:text-white transition-colors duration-300">
+        <Link href="/personal" className="inline-block mb-12 text-white/40 hover:text-white transition-colors duration-300">
           ← Back
         </Link>
 

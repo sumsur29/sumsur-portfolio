@@ -12,6 +12,13 @@ const nextConfig = {
       },
     ],
   },
+  // The resume page is a static file served at the site root.
+  // The previous home page lives at /personal.
+  async rewrites() {
+    return {
+      beforeFiles: [{ source: '/', destination: '/home.html' }],
+    };
+  },
   experimental: {
     outputFileTracingExcludes: {
       '/photos/**': [
